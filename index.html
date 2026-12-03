@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmartCompare – Compare prices, features and offers</title>
+<title>compare.product – Compare prices, features and offers</title>
 <meta name="description" content="Compare prices, features and offers from top online stores in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,7 +79,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:28px 0
 <body>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#">Smart<span>Compare</span></a>
+    <a class="logo" href="#">compare<span>.product</span></a>
     <nav><a href="#how">How it works</a><a href="#categories">Categories</a></nav>
   </div>
 </header>
@@ -88,7 +88,7 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:28px 0
   <div class="wrap hero">
     <div>
       <h1>Find the best price before you buy.</h1>
-      <p>Compare prices, features and offers from top online stores side by side, and see exactly how much you save.</p>
+      <p>Compare prices, features and offers from Amazon, Flipkart, Croma and more side by side, and see exactly how much you save.</p>
       <form class="search" role="search" onsubmit="searchDemo();return false">
         <input id="q" type="search" placeholder="Search a product, e.g. earbuds" aria-label="Search for a product">
         <button class="btn" type="submit">Compare</button>
@@ -125,20 +125,20 @@ footer{border-top:1px solid var(--line);background:var(--surface);padding:28px 0
   </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 SmartCompare. Prices shown are samples and may differ from store prices.</div></footer>
+<footer><div class="wrap">© 2026 compare.product. Prices shown are samples and may differ from store prices.</div></footer>
 
 <script>
 const products=[
  {chip:"Mobile",name:"Galaxy A55 5G (8GB/128GB)",spec:"6.6\" AMOLED · 50MP camera · 5000mAh battery",
-  stores:[{s:"Amazon",p:27999,o:"₹2,000 bank discount"},{s:"Flipkart",p:26499,o:"Exchange up to ₹5,000"},{s:"Croma",p:28490,o:"Free screen guard"}]},
+  stores:[{s:"Amazon",p:27999,o:"₹2,000 bank discount"},{s:"Flipkart",p:26499,o:"Exchange up to ₹5,000"},{s:"Croma",p:28490,o:"Free screen guard"},{s:"Reliance Digital",p:27490,o:"No-cost EMI"},{s:"Vijay Sales",p:27250,o:"₹1,500 card offer"},{s:"Tata CLiQ",p:28100,o:"Free delivery"}]},
  {chip:"Laptop",name:"Lenovo IdeaPad Slim 3 (i5, 16GB)",spec:"15.6\" FHD · 512GB SSD · Windows 11",
-  stores:[{s:"Amazon",p:46990,o:"No-cost EMI"},{s:"Flipkart",p:47490,o:"₹3,000 off with card"},{s:"Croma",p:45990,o:"Free laptop bag"}]},
+  stores:[{s:"Amazon",p:46990,o:"No-cost EMI"},{s:"Flipkart",p:47490,o:"₹3,000 off with card"},{s:"Croma",p:45990,o:"Free laptop bag"},{s:"Reliance Digital",p:46490,o:"Extra 5% off with card"},{s:"Vijay Sales",p:46200,o:"Free mouse"},{s:"Tata CLiQ",p:47900,o:"Free delivery"}]},
  {chip:"Earbuds",name:"boAt Airdopes 141",spec:"42H playtime · Bluetooth 5.3 · IPX4",
-  stores:[{s:"Amazon",p:1299,o:"Free delivery"},{s:"Flipkart",p:1199,o:"Extra 5% off with card"},{s:"Croma",p:1399,o:"1-year warranty"}]}
+  stores:[{s:"Amazon",p:1299,o:"Free delivery"},{s:"Flipkart",p:1199,o:"Extra 5% off with card"},{s:"Croma",p:1399,o:"1-year warranty"},{s:"Reliance Digital",p:1349,o:"Free delivery"},{s:"Vijay Sales",p:1275,o:"₹50 off on UPI"},{s:"Tata CLiQ",p:1450,o:"1-year warranty"}]}
 ];
 const inr=n=>"₹"+n.toLocaleString("en-IN");
 function show(i){
-  const p=products[i];
+  const p=products[i];p.stores.sort((a,b)=>a.p-b.p);
   document.querySelectorAll(".chip").forEach((c,j)=>c.setAttribute("aria-pressed",j===i));
   document.getElementById("pname").textContent=p.name;
   document.getElementById("pspec").textContent=p.spec;
